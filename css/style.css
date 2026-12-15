@@ -108,3 +108,43 @@ input:focus-visible {
     gap: var(--space-2);
   }
 }
+
+.home-layout {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .home-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+#interest-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+#interest-chips button {
+  appearance: none;
+  background-color: var(--color-chip);
+  color: var(--color-text);
+  border: 2px solid var(--color-text);
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-2);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#interest-chips button[aria-pressed="true"] {
+  border-width: 4px;
+  font-weight: 700;
+}
+
+#interest-chips button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
