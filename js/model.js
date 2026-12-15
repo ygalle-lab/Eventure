@@ -49,4 +49,28 @@ const EventModel = {
         return [];
     }
   },
+
+  filterEvents(events, criteria = {}) {
+    if (!Array.isArray(events)) {
+      return [];
+    }
+    const interests = Array.isArray(criteria.interests) ? criteria.interests : [];
+    const category = criteria.category ?? "all";
+    const area = criteria.area ?? "all";
+    const queryText = String(criteria.text ?? "").trim().toLowerCase();
+
+    return events.filter((event) => {
+      const interestOk =
+        interests.length === 0 || interests.includes(event.category);
+      const categoryOk =
+        category === "all" || event.category === category;
+      const areaOk =
+        area === "all" || event.neighborhood === area;
+      const textOk =
+        queryText === "" ||
+        String(event.title ?? "").toLowerCase().includes(queryText);
+
+      return interestOk && categoryOk && areaOk && textOk;
+    });
+  },
 };

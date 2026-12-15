@@ -1,10 +1,21 @@
 document.addEventListener("DOMContentLoaded", async () => {
   const selectedInterests = [];
+  let allEvents = [];
 
   const chipsContainer = document.getElementById("interest-chips");
+  const showMyEventsBtn = document.getElementById("show-my-events");
+  const searchInput = document.getElementById("search-input");
+  const categorySelect = document.getElementById("category-select");
+  const areaSelect = document.getElementById("area-select");
+  const clearFiltersBtn = document.getElementById("clear-filters");
   const eventList = document.getElementById("event-list");
+  const resultCount = document.getElementById("result-count");
   const statusMessage = document.getElementById("status-message");
   const retryButton = document.getElementById("retry-button");
+
+  if (resultCount) {
+    resultCount.setAttribute("aria-live", "polite");
+  }
 
   function syncChipPressedStates() {
     if (!chipsContainer) return;
@@ -15,6 +26,46 @@ document.addEventListener("DOMContentLoaded", async () => {
       button.setAttribute("aria-pressed", String(isSelected));
     }
   }
+
+  function populateSelectOptions(selectEl, values) {
+    if (!selectEl) return;
+    const firstOption = selectEl.querySelector('option[value="all"]');
+    selectEl.textContent = "";
+    if (firstOption) {
+      selectEl.appendChild(firstOption);
+    }
+
+    for (const value of values) {
+      if (!value) continue;
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      selectEl.appendChild(option);
+    }
+  }
+
+  function applyFilters() {
+    if (!eventList) return;
+
+    const criteria = {
+      interests: [...selectedInterests],
+      category: categorySelect ? categorySelect.value : "all",
+      area: areaSelect ? areaSelect.value : "all",
+      text: searchInput ? searchInput.value : "",
+    };
+
+    const filtered = EventModel.filterEvents(allEvents, criteria);
+    EventView.renderEvents(filtered, eventList);
+
+    if (resultCount) {
+      resultCount.textContent = `Showing ${filtered.length} of ${allEvents.length} events`;
+    }
+  }
+
+  const restored = EventModel.loadInterests();
+  selectedInterests.length = 0;
+  selectedInterests.push(...new Set(restored));
+  syncChipPressedStates();
 
   if (chipsContainer) {
     chipsContainer.addEventListener("click", (event) => {
@@ -39,21 +90,61 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       syncChipPressedStates();
       EventModel.saveInterests(selectedInterests);
+      applyFilters();
     });
   }
 
-  const restored = EventModel.loadInterests();
-  selectedInterests.length = 0;
-  selectedInterests.push(...new Set(restored));
-  syncChipPressedStates();
+  if (showMyEventsBtn) {
+    showMyEventsBtn.addEventListener("click", () => {
+      applyFilters();
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      applyFilters();
+    });
+  }
+
+  if (categorySelect) {
+    categorySelect.addEventListener("change", () => {
+      applyFilters();
+    });
+  }
+
+  if (areaSelect) {
+    areaSelect.addEventListener("change", () => {
+      applyFilters();
+    });
+  }
+
+  if (clearFiltersBtn) {
+    clearFiltersBtn.addEventListener("click", () => {
+      if (searchInput) searchInput.value = "";
+      if (categorySelect) categorySelect.value = "all";
+      if (areaSelect) areaSelect.value = "all";
+
+      selectedInterests.length = 0;
+      syncChipPressedStates();
+      EventModel.saveInterests(selectedInterests);
+      applyFilters();
+    });
+  }
 
   if (!eventList) return;
 
   try {
-    const events = await EventModel.load();
+    allEvents = await EventModel.load();
     if (statusMessage) statusMessage.textContent = "";
     if (retryButton) retryButton.hidden = true;
-    EventView.renderEvents(events, eventList);
+
+    const categories = [...new Set(allEvents.map((ev) => ev.category).filter(Boolean))].sort();
+    const areas = [...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean))].sort();
+
+    populateSelectOptions(categorySelect, categories);
+    populateSelectOptions(areaSelect, areas);
+
+    applyFilters();
   } catch (error) {
     if (statusMessage) {
       statusMessage.textContent = "Could not load events right now.";
