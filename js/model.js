@@ -34,4 +34,19 @@ const EventModel = {
     }
     return `In ${days} days`;
   },
+
+  saveInterests(interests) {
+    localStorage.setItem("interests", JSON.stringify(interests));
+  }
+
+  loadInterests() {
+    try {
+        const raw = localStorage.getItem("interests");
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        return [];
+    }
+  },
 };
