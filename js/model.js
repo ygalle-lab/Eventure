@@ -37,7 +37,7 @@ const EventModel = {
 
   saveInterests(interests) {
     localStorage.setItem("interests", JSON.stringify(interests));
-  }
+  },
 
   loadInterests() {
     try {
