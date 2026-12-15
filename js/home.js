@@ -38,8 +38,14 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       syncChipPressedStates();
+      EventModel.saveInterests(selectedInterests);
     });
   }
+
+  const restored = EventModel.loadInterests();
+  selectedInterests.length = 0;
+  selectedInterests.push(...new Set(restored));
+  syncChipPressedStates();
 
   if (!eventList) return;
 
@@ -56,8 +62,4 @@ document.addEventListener("DOMContentLoaded", async () => {
       retryButton.hidden = false;
     }
   }
-
-  const restored = EventModel.loadInterests();
-  selectedInterests.push(...restored);
-  syncChipPressedStates();
 });
