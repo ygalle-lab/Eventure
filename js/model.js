@@ -1,6 +1,6 @@
 const EventModel = {
   async load() {
-    const response = await fetch("data/events.json");
+    const response = await fetch("data/broken.json");
     if (!response.ok) {
       throw new Error(`Failed to load events: ${response.status}`);
     }
@@ -73,7 +73,7 @@ const EventModel = {
       return interestOk && categoryOk && areaOk && textOk;
     });
   },
-  
+
   countByCategory(events) {
     const counts = {};
     if (!Array.isArray(events)) {

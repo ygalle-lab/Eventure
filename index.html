@@ -32,11 +32,11 @@
             <h2 id="quiz-heading">What campus events are you into?</h2>
 
             <div id="interest-chips" role="group" aria-label="Interests">
-            <button type="button" data-category="Music" aria-pressed="false">Music</button>
-            <button type="button" data-category="Sports" aria-pressed="false">Sports</button>
-            <button type="button" data-category="Arts" aria-pressed="false">Arts</button>
-            <button type="button" data-category="Volunteering" aria-pressed="false">Volunteering</button>
-            <button type="button" data-category="Tech" aria-pressed="false">Tech</button>
+            <button type="button" data-category="Music" aria-pressed="false" disabled>Music</button>
+            <button type="button" data-category="Sports" aria-pressed="false" disabled>Sports</button>
+            <button type="button" data-category="Arts" aria-pressed="false" disabled>Arts</button>
+            <button type="button" data-category="Volunteering" aria-pressed="false" disabled>Volunteering</button>
+            <button type="button" data-category="Tech" aria-pressed="false" disabled>Tech</button>
             </div>
 
             <button type="button" id="show-my-events">Show my events</button>
@@ -47,24 +47,24 @@
 
             <div>
             <label for="search-input">Search events by name</label>
-            <input type="search" id="search-input" name="search">
+            <input type="search" id="search-input" name="search" disabled>
             </div>
 
             <div>
             <label for="category-select">Category</label>
-            <select id="category-select" name="category">
+            <select id="category-select" name="category" disabled>
                 <option value="all">All categories</option>
             </select>
             </div>
 
             <div>
             <label for="area-select">Area</label>
-            <select id="area-select" name="area">
+            <select id="area-select" name="area" disabled>
                 <option value="all">All areas</option>
             </select>
             </div>
 
-            <button type="button" id="clear-filters">Clear filters</button>
+            <button type="button" id="clear-filters" disabled>Clear filters</button>
         </aside>
 
         <section aria-label="Event results">
@@ -74,6 +74,9 @@
             <div id="event-list"></div>
         </section>
         </div>
+
+        <p id="status-message" role="status" aria-live="polite"></p>
+        <button type="button" id="retry-button" hidden>Retry</button>
     </main>
 
 

@@ -29,14 +29,14 @@
     <div>
       <div>
         <label for="map-category-select">Category</label>
-        <select id="map-category-select" name="category">
+        <select id="map-category-select" disabled name="category">
           <option value="all">All categories</option>
         </select>
       </div>
 
       <div>
         <label for="map-area-select">Area</label>
-        <select id="map-area-select" name="area">
+        <select id="map-area-select" disabled name="area">
           <option value="all">All areas</option>
         </select>
       </div>
@@ -45,6 +45,9 @@
     <p id="map-result-count" aria-live="polite"></p>
 
     <div id="map" role="region" aria-label="Map of campus events"></div>
+
+    <p id="status-message" role="status" aria-live="polite"></p>
+    <button type="button" id="retry-button" hidden>Retry</button>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

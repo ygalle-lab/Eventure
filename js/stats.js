@@ -4,8 +4,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statWeek = document.getElementById("stat-week");
   const statTop = document.getElementById("stat-top");
   const statRsvp = document.getElementById("stat-rsvp");
-  const statusEl = document.getElementById("stats-status");
-  const retryBtn = document.getElementById("stats-retry-button");
+  const statusEl = document.getElementById("status-message");
+  const retryBtn = document.getElementById("retry-button");
+  const controls = document.querySelectorAll(
+    "#main input, #main select, #main button:not(#retry-button)"
+  );
+
+  function setControlsEnabled(enabled) {
+    controls.forEach((control) => {
+      control.disabled = !enabled;
+    });
+  }
 
   let categoryChart = null;
 
@@ -94,11 +103,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   async function loadAndRenderStats() {
-    setStatus("", false);
+    setControlsEnabled(false);
+    setStatus("Loading events...", false);
 
     try {
       const events = await EventModel.load();
       const savedInterests = EventModel.loadInterests();
+
+      setStatus("", false);
+      setControlsEnabled(true);
 
       const counts = EventModel.countByCategory(events);
       const upcomingWeek = EventModel.getNextSevenDays(events);
@@ -117,6 +130,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       renderCategoryChart(counts);
     } catch (error) {
+      console.error("Failed to load stats:", error);
       setStatus("Could not load event statistics right now.", true);
     }
   }

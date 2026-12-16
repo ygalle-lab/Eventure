@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Eventure</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a href="index.html">Eventure</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="stats.html">Stats</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>About Eventure</h1>
+    <p>
+      The app allows UMD students to find events tailored to their interests. It also informs students who want to explore a new interest of relevant events near them.
+    </p>
+
+    <div class="about-grid">
+      <section aria-labelledby="who-heading" class="event-card">
+        <h2 id="who-heading">Who it's for</h2>
+        <ul>
+          <li>New students</li>
+          <li>Current students</li>
+          <li>Grad students</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="built-with-heading" class="event-card">
+        <h2 id="built-with-heading">Built with</h2>
+        <ul>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">HTML</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS">CSS</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript">JavaScript</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API">Fetch</a></li>
+          <li><a href="https://www.chartjs.org/docs/latest/">Chart.js</a></li>
+          <li><a href="https://leafletjs.com/reference.html">Leaflet</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">localStorage</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="sample-note">Event data is sample data.</p>
+  </main>
+
+  <script src="js/model.js"></script>
+  <script src="js/view.js"></script>
+</body>
+</html>

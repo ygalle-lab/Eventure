@@ -12,6 +12,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   const resultCount = document.getElementById("result-count");
   const statusMessage = document.getElementById("status-message");
   const retryButton = document.getElementById("retry-button");
+  const controls = document.querySelectorAll(
+    "#main input, #main select, #main button:not(#retry-button)"
+  );
+
+function setControlsEnabled(enabled) {
+  controls.forEach((control) => {
+    control.disabled = !enabled;
+  });
+}
 
   if (resultCount) {
     resultCount.setAttribute("aria-live", "polite");
@@ -133,24 +142,38 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (!eventList) return;
 
-  try {
-    allEvents = await EventModel.load();
-    if (statusMessage) statusMessage.textContent = "";
+  async function loadPageData() {
+    setControlsEnabled(false);
     if (retryButton) retryButton.hidden = true;
+    if (statusMessage) statusMessage.textContent = "Loading events...";
 
-    const categories = [...new Set(allEvents.map((ev) => ev.category).filter(Boolean))].sort();
-    const areas = [...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean))].sort();
+    try {
+      allEvents = await EventModel.load();
 
-    populateSelectOptions(categorySelect, categories);
-    populateSelectOptions(areaSelect, areas);
+      if (statusMessage) statusMessage.textContent = "";
+      setControlsEnabled(true);
 
-    applyFilters();
-  } catch (error) {
-    if (statusMessage) {
-      statusMessage.textContent = "Could not load events right now.";
-    }
-    if (retryButton) {
-      retryButton.hidden = false;
+      const categories = [...new Set(allEvents.map((ev) => ev.category).filter(Boolean))].sort();
+      const areas = [...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean))].sort();
+
+      populateSelectOptions(categorySelect, categories);
+      populateSelectOptions(areaSelect, areas);
+
+      applyFilters();
+    } catch (error) {
+      console.error("Failed to load events:", error);
+      if (statusMessage) {
+        statusMessage.textContent = "Could not load events right now.";
+      }
+      if (retryButton) {
+        retryButton.hidden = false;
+      }
     }
   }
+
+  if (retryButton) {
+    retryButton.addEventListener("click", loadPageData);
+  }
+
+  await loadPageData();
 });

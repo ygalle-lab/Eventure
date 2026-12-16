@@ -2,8 +2,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   const categorySelect = document.getElementById("map-category-select");
   const areaSelect = document.getElementById("map-area-select");
   const resultCount = document.getElementById("map-result-count");
-  const statusMessage = document.getElementById("map-status-message");
-  const retryButton = document.getElementById("map-retry-button");
+  const statusMessage = document.getElementById("status-message");
+  const retryButton = document.getElementById("retry-button");
+  const controls = document.querySelectorAll(
+    "#main input, #main select, #main button:not(#retry-button)"
+  );
+
+function setControlsEnabled(enabled) {
+  controls.forEach((control) => {
+    control.disabled = !enabled;
+  });
+}
 
   function showLoadError(message) {
     if (statusMessage) {
@@ -113,9 +122,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   async function loadMapEvents() {
+    setControlsEnabled(false);
     clearLoadError();
+    if (statusMessage) {
+      statusMessage.textContent = "Loading events...";
+    }
+
     try {
       allEvents = await EventModel.load();
+
+      clearLoadError();
+      setControlsEnabled(true);
 
       const categories = [
         ...new Set(allEvents.map((ev) => ev.category).filter(Boolean)),
@@ -129,6 +146,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       updateMapView();
     } catch (error) {
+      console.error("Failed to load map events:", error);
       showLoadError("Could not load map events right now.");
     }
   }
