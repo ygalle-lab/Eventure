@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stats | Eventure</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <a href="index.html">Eventure</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="map.html">Map</a></li>
+        <li><a href="stats.html" aria-current="page">Stats</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <h1>Event Stats</h1>
+
+    <p id="stats-status" role="status" aria-live="polite"></p>
+    <button type="button" id="stats-retry-button" hidden>Retry</button>
+
+    <section aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Events by Category</h2>
+
+      <div class="chart-box">
+        <canvas id="category-chart" aria-label="Bar chart of events by category"></canvas>
+      </div>
+
+      <table>
+        <caption>Event count by category</caption>
+        <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Events</th>
+          </tr>
+        </thead>
+        <tbody id="category-table-body"></tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Key Highlights</h2>
+
+      <div class="stat-cards">
+        <article class="event-card">
+          <h3>Next 7 Days</h3>
+          <p id="stat-week" class="stat-value">0</p>
+        </article>
+
+        <article class="event-card">
+          <h3>Top Category</h3>
+          <p id="stat-top" class="stat-value">—</p>
+        </article>
+
+        <div class="rsvp-stat-group">
+          <article class="event-card">
+            <h3>Total RSVPs</h3>
+            <p id="stat-rsvp" class="stat-value">0</p>
+          </article>
+          <p class="sample-note">RSVP numbers are sample data</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/stats.js"></script>
+</body>
+</html>

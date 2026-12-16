@@ -73,4 +73,62 @@ const EventModel = {
       return interestOk && categoryOk && areaOk && textOk;
     });
   },
+  
+  countByCategory(events) {
+    const counts = {};
+    if (!Array.isArray(events)) {
+      return counts;
+    }
+
+    events.forEach((event) => {
+      const category = event?.category;
+      if (!category) return;
+      counts[category] = (counts[category] || 0) + 1;
+    });
+
+    return counts;
+  },
+
+  getNextSevenDays(events) {
+    if (!Array.isArray(events)) {
+      return [];
+    }
+
+    return events.filter((event) => {
+      const rawDays = event?.daysFromNow ?? event?.daysfromNow;
+      const days = Number(rawDays);
+      return Number.isFinite(days) && days >= 0 && days <= 6;
+    });
+  },
+
+  getTopCategory(counts) {
+    if (!counts || typeof counts !== "object") {
+      return null;
+    }
+
+    const keys = Object.keys(counts);
+    if (keys.length === 0) {
+      return null;
+    }
+
+    return keys.reduce((topKey, currentKey) => {
+      return counts[currentKey] > counts[topKey] ? currentKey : topKey;
+    }, keys[0]);
+  },
+
+  sumRsvps(events, interests = []) {
+    if (!Array.isArray(events)) {
+      return 0;
+    }
+
+    const hasInterests = Array.isArray(interests) && interests.length > 0;
+    const targetEvents = hasInterests
+      ? events.filter((event) => interests.includes(event?.category))
+      : events;
+
+    return targetEvents.reduce((total, event) => {
+      const count = Number(event?.rsvpCount) || 0;
+      return total + count;
+    }, 0);
+  },
 };
