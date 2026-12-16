@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const parts = entries.map(([category, count]) => `${category}: ${count}`);
-    summaryEl.textContent = `Events by category — ${parts.join(", ")}.`;
+    summaryEl.textContent = `Events by category: ${parts.join(", ")}.`;
   }
 
   function renderCategoryTable(labels, values) {
