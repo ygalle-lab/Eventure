@@ -27,6 +27,20 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  function renderCategorySummaryText(counts) {
+    const summaryEl = document.getElementById("category-summary-text");
+    if (!summaryEl) return;
+
+    const entries = Object.entries(counts);
+    if (entries.length === 0) {
+      summaryEl.textContent = "No event category counts available.";
+      return;
+    }
+
+    const parts = entries.map(([category, count]) => `${category}: ${count}`);
+    summaryEl.textContent = `Events by category — ${parts.join(", ")}.`;
+  }
+
   function renderCategoryTable(labels, values) {
     if (!tableBody) return;
     tableBody.textContent = "";
@@ -80,10 +94,18 @@ document.addEventListener("DOMContentLoaded", async () => {
       options: {
         responsive: true,
         maintainAspectRatio: false,
+        interaction: {
+          mode: "index",
+          intersect: false,
+        },
         plugins: {
           title: {
             display: true,
             text: "Campus Events by Category",
+          },
+          tooltip: {
+            enabled: true,
+            events: ["mousemove", "mouseout", "click", "touchstart", "touchmove"],
           },
         },
         scales: {
@@ -114,6 +136,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       setControlsEnabled(true);
 
       const counts = EventModel.countByCategory(events);
+      renderCategorySummaryText(counts);
       const upcomingWeek = EventModel.getNextSevenDays(events);
       const topCategory = EventModel.getTopCategory(counts);
       const rsvpTotal = EventModel.sumRsvps(events, savedInterests);

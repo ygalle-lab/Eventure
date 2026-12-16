@@ -238,7 +238,7 @@ input:focus-visible {
   margin: 0;
 }
 
-.sample-note {
+.caption-note {
   margin: var(--space-1) 0 0;
   color: var(--color-muted);
   font-size: 0.9rem;
