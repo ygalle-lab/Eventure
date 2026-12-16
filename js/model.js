@@ -1,6 +1,6 @@
 const EventModel = {
   async load() {
-    const response = await fetch("data/broken.json");
+    const response = await fetch("data/events.json");
     if (!response.ok) {
       throw new Error(`Failed to load events: ${response.status}`);
     }
