@@ -141,8 +141,11 @@ input:focus-visible {
 }
 
 #interest-chips button[aria-pressed="true"] {
-  border-width: 4px;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  border: 2px solid var(--color-text);
   font-weight: 700;
+  text-decoration: underline;
 }
 
 #interest-chips button[aria-pressed="true"]::before {
