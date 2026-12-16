@@ -5,14 +5,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statusMessage = document.getElementById("status-message");
   const retryButton = document.getElementById("retry-button");
   const controls = document.querySelectorAll(
-    "#main input, #main select, #main button:not(#retry-button)"
+    "#main input, #main select, #main button:not(#retry-button)",
   );
 
-function setControlsEnabled(enabled) {
-  controls.forEach((control) => {
-    control.disabled = !enabled;
-  });
-}
+  function setControlsEnabled(enabled) {
+    controls.forEach((control) => {
+      control.disabled = !enabled;
+    });
+  }
 
   function showLoadError(message) {
     if (statusMessage) {
@@ -34,7 +34,7 @@ function setControlsEnabled(enabled) {
 
   if (typeof L === "undefined") {
     showLoadError(
-      "Map library could not be loaded. Check your connection and try again."
+      "Map library could not be loaded. Check your connection and try again.",
     );
     return;
   }
@@ -82,9 +82,7 @@ function setControlsEnabled(enabled) {
         </div>
       `;
 
-      L.marker([event.lat, event.lng])
-        .bindPopup(popupHtml)
-        .addTo(markerLayer);
+      L.marker([event.lat, event.lng]).bindPopup(popupHtml).addTo(markerLayer);
     }
   }
 

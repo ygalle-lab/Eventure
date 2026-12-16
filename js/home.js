@@ -13,14 +13,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statusMessage = document.getElementById("status-message");
   const retryButton = document.getElementById("retry-button");
   const controls = document.querySelectorAll(
-    "#main input, #main select, #main button:not(#retry-button)"
+    "#main input, #main select, #main button:not(#retry-button)",
   );
 
-function setControlsEnabled(enabled) {
-  controls.forEach((control) => {
-    control.disabled = !enabled;
-  });
-}
+  function setControlsEnabled(enabled) {
+    controls.forEach((control) => {
+      control.disabled = !enabled;
+    });
+  }
 
   if (resultCount) {
     resultCount.setAttribute("aria-live", "polite");
@@ -153,8 +153,12 @@ function setControlsEnabled(enabled) {
       if (statusMessage) statusMessage.textContent = "";
       setControlsEnabled(true);
 
-      const categories = [...new Set(allEvents.map((ev) => ev.category).filter(Boolean))].sort();
-      const areas = [...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean))].sort();
+      const categories = [
+        ...new Set(allEvents.map((ev) => ev.category).filter(Boolean)),
+      ].sort();
+      const areas = [
+        ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
+      ].sort();
 
       populateSelectOptions(categorySelect, categories);
       populateSelectOptions(areaSelect, areas);

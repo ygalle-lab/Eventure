@@ -44,7 +44,7 @@ const EventView = {
       const formattedDate =
         event.dateObj instanceof Date && !Number.isNaN(event.dateObj.getTime())
           ? event.dateObj.toLocaleDateString(undefined, dateOptions)
-          : event.date ?? "";
+          : (event.date ?? "");
 
       const meta = document.createElement("p");
       meta.className = "event-meta";

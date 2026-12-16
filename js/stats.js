@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statusEl = document.getElementById("status-message");
   const retryBtn = document.getElementById("retry-button");
   const controls = document.querySelectorAll(
-    "#main input, #main select, #main button:not(#retry-button)"
+    "#main input, #main select, #main button:not(#retry-button)",
   );
 
   function setControlsEnabled(enabled) {
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   function renderCategoryChart(counts) {
     if (typeof Chart === "undefined") {
       setStatus(
-        "Chart library could not be loaded. Showing summary table and stats instead."
+        "Chart library could not be loaded. Showing summary table and stats instead.",
       );
       return;
     }
@@ -105,7 +105,13 @@ document.addEventListener("DOMContentLoaded", async () => {
           },
           tooltip: {
             enabled: true,
-            events: ["mousemove", "mouseout", "click", "touchstart", "touchmove"],
+            events: [
+              "mousemove",
+              "mouseout",
+              "click",
+              "touchstart",
+              "touchmove",
+            ],
           },
         },
         scales: {

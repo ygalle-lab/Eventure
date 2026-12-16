@@ -1,12 +1,12 @@
 :root {
-  --color-header: #A1D0FF;
-  --color-accent: #734B2C;
-  --color-chip: #8FA4E8;
+  --color-header: #a1d0ff;
+  --color-accent: #734b2c;
+  --color-chip: #8fa4e8;
   --color-text: #000000;
   --color-muted: #595959;
-  --color-card-border: #D9D9D9;
-  --color-bg: #FFFFFF;
-  --color-focus: #1D4ED8;
+  --color-card-border: #d9d9d9;
+  --color-bg: #ffffff;
+  --color-focus: #1d4ed8;
   --radius: 12px;
   --font-body: "Source Serif Pro", Georgia, serif;
   --font-heading: "Jersey 20", Arial, sans-serif;

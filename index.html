@@ -1,87 +1,122 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Eventure</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="data:,">
-</head>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" href="data:," />
+  </head>
 
-<body>
+  <body>
     <a href="#main">Skip to main content</a>
-    
+
     <header class="site-header">
-        <a href="index.html">Eventure</a>
-        <nav aria-label="Main">
-            <ul>
-                <li><a href="index.html" aria-current="page">Home</a></li>
-                <li><a href="map.html">Map</a></li>
-                <li><a href="stats.html">Stats</a></li>
-                <li><a href="about.html">About</a></li>
-            </ul>
-        </nav>
+      <a href="index.html">Eventure</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="map.html">Map</a></li>
+          <li><a href="stats.html">Stats</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
     </header>
 
-
     <main id="main">
-        <h1>Find Campus Events!</h1>
+      <h1>Find Campus Events!</h1>
 
-        <div class="home-layout">
+      <div class="home-layout">
         <section aria-labelledby="quiz-heading">
-            <h2 id="quiz-heading">What campus events are you into?</h2>
+          <h2 id="quiz-heading">What campus events are you into?</h2>
 
-            <div id="interest-chips" role="group" aria-label="Interests">
-            <button type="button" data-category="Music" aria-pressed="false" disabled>Music</button>
-            <button type="button" data-category="Sports" aria-pressed="false" disabled>Sports</button>
-            <button type="button" data-category="Arts" aria-pressed="false" disabled>Arts</button>
-            <button type="button" data-category="Volunteering" aria-pressed="false" disabled>Volunteering</button>
-            <button type="button" data-category="Tech" aria-pressed="false" disabled>Tech</button>
-            </div>
+          <div id="interest-chips" role="group" aria-label="Interests">
+            <button
+              type="button"
+              data-category="Music"
+              aria-pressed="false"
+              disabled
+            >
+              Music
+            </button>
+            <button
+              type="button"
+              data-category="Sports"
+              aria-pressed="false"
+              disabled
+            >
+              Sports
+            </button>
+            <button
+              type="button"
+              data-category="Arts"
+              aria-pressed="false"
+              disabled
+            >
+              Arts
+            </button>
+            <button
+              type="button"
+              data-category="Volunteering"
+              aria-pressed="false"
+              disabled
+            >
+              Volunteering
+            </button>
+            <button
+              type="button"
+              data-category="Tech"
+              aria-pressed="false"
+              disabled
+            >
+              Tech
+            </button>
+          </div>
 
-            <button type="button" id="show-my-events">Show my events</button>
+          <button type="button" id="show-my-events">Show my events</button>
         </section>
 
         <aside aria-labelledby="filter-heading">
-            <h2 id="filter-heading">Find events</h2>
+          <h2 id="filter-heading">Find events</h2>
 
-            <div>
+          <div>
             <label for="search-input">Search events by name</label>
-            <input type="search" id="search-input" name="search" disabled>
-            </div>
+            <input type="search" id="search-input" name="search" disabled />
+          </div>
 
-            <div>
+          <div>
             <label for="category-select">Category</label>
             <select id="category-select" name="category" disabled>
-                <option value="all">All categories</option>
+              <option value="all">All categories</option>
             </select>
-            </div>
+          </div>
 
-            <div>
+          <div>
             <label for="area-select">Area</label>
             <select id="area-select" name="area" disabled>
-                <option value="all">All areas</option>
+              <option value="all">All areas</option>
             </select>
-            </div>
+          </div>
 
-            <button type="button" id="clear-filters" disabled>Clear filters</button>
+          <button type="button" id="clear-filters" disabled>
+            Clear filters
+          </button>
         </aside>
 
         <section aria-label="Event results">
-            <div id="status-message" role="status"></div>
-            <button type="button" id="retry-button" hidden>Retry</button>
-            <p id="result-count" aria-live="polite"></p>
-            <div id="event-list"></div>
+          <div id="status-message" role="status"></div>
+          <button type="button" id="retry-button" hidden>Retry</button>
+          <p id="result-count" aria-live="polite"></p>
+          <div id="event-list"></div>
         </section>
-        </div>
+      </div>
 
-        <p id="status-message" role="status" aria-live="polite"></p>
-        <button type="button" id="retry-button" hidden>Retry</button>
+      <p id="status-message" role="status" aria-live="polite"></p>
+      <button type="button" id="retry-button" hidden>Retry</button>
     </main>
-
 
     <script src="js/model.js"></script>
     <script src="js/view.js"></script>
     <script src="js/home.js"></script>
-</body>
+  </body>
 </html>
