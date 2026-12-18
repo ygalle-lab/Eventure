@@ -1,3 +1,5 @@
+// This file coordinates stats summaries, dynamic RSVP framing, and the Chart.js bar chart paired with an accessible HTML table fallback.
+
 document.addEventListener("DOMContentLoaded", async () => {
   const canvas = document.getElementById("category-chart");
   const tableBody = document.getElementById("category-table-body");

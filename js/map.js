@@ -1,3 +1,5 @@
+// This file is responsible for managing the Leaflet/OpenStreetMap campus view, clearing prior marker layers on filter changes and keeping accessible marker labels.
+
 document.addEventListener("DOMContentLoaded", async () => {
   const categorySelect = document.getElementById("map-category-select");
   const areaSelect = document.getElementById("map-area-select");

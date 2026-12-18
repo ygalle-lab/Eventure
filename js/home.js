@@ -1,3 +1,5 @@
+// This file coordinates the home page: interest chips in localStorage, passes formatted labels to the view, and delegates filter/retry events.
+
 document.addEventListener("DOMContentLoaded", async () => {
   const selectedInterests = [];
   let allEvents = [];

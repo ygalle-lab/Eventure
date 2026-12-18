@@ -1,3 +1,5 @@
+// This file is responsible for DOM rendering, shared select population, and accessible GSAP card transitions.
+
 const EventView = {
   populateSelectOptions(selectEl, values) {
     if (!selectEl) return;

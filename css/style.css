@@ -1,3 +1,6 @@
+/* CSS is used here to define Eventure design tokens, responsive grid/flexbox layouts and
+ skip-link/focus-visible styles. */
+
 :root {
   --color-header: #a1d0ff;
   --color-accent: #734b2c;

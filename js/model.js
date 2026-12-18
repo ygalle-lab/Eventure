@@ -1,3 +1,5 @@
+// This file loads sample event data with fetch, computes relative day helpers, and runs filter logic independent of the DOM.
+
 const EventModel = {
   async load() {
     const response = await fetch("data/events.json");
