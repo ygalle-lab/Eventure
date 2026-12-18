@@ -99,6 +99,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       })
         .bindPopup(popupHtml)
         .addTo(markerLayer);
+    }
+}
 
   function updateMapView() {
     const criteria = {
@@ -152,10 +154,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (areaSelect) {
     areaSelect.addEventListener("change", updateMapView);
-  }
-
-  if (retryButton) {
-    retryButton.addEventListener("click", loadMapEvents);
   }
 
   await loadMapEvents();
