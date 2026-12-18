@@ -17,6 +17,7 @@ const EventView = {
     },
 
     renderEvents(events, container) {
+    if (!container) return;
     container.textContent = "";
 
     if (!Array.isArray(events) || events.length === 0) {
@@ -64,6 +65,8 @@ const EventView = {
       meta.className = "event-meta";
       const parts = [formattedDate, event.time, event.location].filter(Boolean);
       meta.textContent = parts.join(" · ");
+
+      card.append(title, badges, meta);
 
       fragment.appendChild(card);
     }
