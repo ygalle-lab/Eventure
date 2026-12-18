@@ -16,6 +16,38 @@ const EventView = {
     }
     },
 
+    animateCards(container) {
+      if (!container || typeof gsap === "undefined") {
+        return;
+      }
+
+      const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (prefersReducedMotion) {
+        return;
+      }
+
+      const cards = container.querySelectorAll(".event-card");
+      if (cards.length === 0) {
+        return;
+      }
+
+      gsap.killTweensOf(cards);
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 12 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          stagger: 0.035,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        },
+      );
+    },
+
     renderEvents(events, container) {
     if (!container) return;
     container.textContent = "";
@@ -72,5 +104,8 @@ const EventView = {
     }
 
     container.appendChild(fragment);
+    this.animateCards(container);
     },
+
+    
 };
