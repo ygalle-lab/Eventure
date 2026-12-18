@@ -2,7 +2,7 @@
 Eventure is an app for UMD students to explore campus events and find events tailored to their interests. 
 
 ## How to use Eventure:
-- **Home (`index.html`):** Select interest chips to filter events (saved in `localStorage`), narrow by category or area, or search by event name. Event cards animate in with GSAP on `index.html` and respect `prefers-reduced-motion`.
+- **Home (`index.html`):** Select interest chips to filter events (saved in `localStorage`), narrow by category or area, or search by event name. Event cards animate in with GSAP and respect `prefers-reduced-motion`.
 - **Map (`map.html`):** Filter by category or area to view event locations on a Leaflet map with accessible marker titles/alt text and popups.
 - **Stats (`stats.html`):** View a Chart.js bar chart of events by category (with a companion table fallback), plus highlights for the next seven days, top category, and RSVP totals (`All RSVPs` or `RSVPs for your interests` when interests are saved).
 - **About (`about.html`):** Read who Eventure is curated for, how it was built, and sample-data notes.
