@@ -1,5 +1,22 @@
 const EventView = {
-  renderEvents(events, container) {
+    populateSelectOptions(selectEl, values) {
+    if (!selectEl) return;
+    const firstOption = selectEl.querySelector('option[value="all"]');
+    selectEl.textContent = "";
+    if (firstOption) {
+      selectEl.appendChild(firstOption);
+    }
+
+    for (const value of values) {
+      if (!value) continue;
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      selectEl.appendChild(option);
+    }
+    },
+
+    renderEvents(events, container) {
     container.textContent = "";
 
     if (!Array.isArray(events) || events.length === 0) {
@@ -34,10 +51,7 @@ const EventView = {
 
       const countdownBadge = document.createElement("span");
       countdownBadge.className = "pill pill-countdown";
-      countdownBadge.textContent =
-        typeof EventModel !== "undefined" && EventModel.getCountdownLabel
-          ? EventModel.getCountdownLabel(event)
-          : "";
+      countdownBadge.textContent = event.countdownLabel ?? "";
 
       badges.append(categoryPill, countdownBadge);
 
@@ -51,16 +65,9 @@ const EventView = {
       const parts = [formattedDate, event.time, event.location].filter(Boolean);
       meta.textContent = parts.join(" · ");
 
-      const remindBtn = document.createElement("button");
-      remindBtn.type = "button";
-      remindBtn.className = "remind-btn";
-      remindBtn.dataset.id = String(event.id ?? "");
-      remindBtn.textContent = "Remind me";
-
-      card.append(title, badges, meta, remindBtn);
       fragment.appendChild(card);
     }
 
     container.appendChild(fragment);
-  },
+    },
 };

@@ -10,8 +10,7 @@ const EventModel = {
     todayMidnight.setHours(0, 0, 0, 0);
 
     return events.map((event) => {
-      const rawDays = event.daysFromNow ?? event.daysfromNow ?? 0;
-      const offsetDays = Number(rawDays) || 0;
+      const offsetDays = Number(event?.daysFromNow) || 0;
       const dateObj = new Date(todayMidnight);
       dateObj.setDate(todayMidnight.getDate() + offsetDays);
 
@@ -22,21 +21,67 @@ const EventModel = {
     });
   },
 
-  getCountdownLabel(event) {
-    const rawDays = event?.daysFromNow ?? event?.daysfromNow ?? 0;
-    const days = Number(rawDays) || 0;
+  getDaysUntil(event) {
+    if (!event) {
+      return null;
+    }
 
+    if (typeof event.daysFromNow === "number" && Number.isFinite(event.daysFromNow)) {
+      return event.daysFromNow;
+    }
+
+    if (event.dateObj instanceof Date && !Number.isNaN(event.dateObj.getTime())) {
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const eventMidnight = new Date(
+        event.dateObj.getFullYear(),
+        event.dateObj.getMonth(),
+        event.dateObj.getDate()
+      );
+      return Math.round((eventMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+    }
+
+    const parsed = Number(event.daysFromNow);
+    return Number.isFinite(parsed) ? parsed : null;
+  },
+
+  getCountdownLabel(event) {
+    const days = this.getDaysUntil(event);
+    if (days === null) {
+      return "";
+    }
     if (days === 0) {
       return "Today";
     }
     if (days === 1) {
       return "Tomorrow";
     }
-    return `In ${days} days`;
+    if (days > 1) {
+      return `In ${days} days`;
+    }
+    return `${Math.abs(days)} days ago`;
+  },
+
+  getNextSevenDays(events) {
+    if (!Array.isArray(events)) {
+      return [];
+    }
+
+    return events.filter((event) => {
+      const days = this.getDaysUntil(event);
+      return typeof days === "number" && Number.isFinite(days) && days >= 0 && days <= 6;
+    });
   },
 
   saveInterests(interests) {
-    localStorage.setItem("interests", JSON.stringify(interests));
+    try {
+      const normalized = Array.isArray(interests)
+        ? [...new Set(interests.filter(Boolean))]
+        : [];
+      localStorage.setItem("interests", JSON.stringify(normalized));
+    } catch (error) {
+      console.error("Failed to save interests:", error);
+    }
   },
 
   loadInterests() {
@@ -54,6 +99,7 @@ const EventModel = {
     if (!Array.isArray(events)) {
       return [];
     }
+
     const interests = Array.isArray(criteria.interests)
       ? criteria.interests
       : [];
@@ -91,18 +137,6 @@ const EventModel = {
     });
 
     return counts;
-  },
-
-  getNextSevenDays(events) {
-    if (!Array.isArray(events)) {
-      return [];
-    }
-
-    return events.filter((event) => {
-      const rawDays = event?.daysFromNow ?? event?.daysfromNow;
-      const days = Number(rawDays);
-      return Number.isFinite(days) && days >= 0 && days <= 6;
-    });
   },
 
   getTopCategory(counts) {

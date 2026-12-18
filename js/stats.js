@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const statWeek = document.getElementById("stat-week");
   const statTop = document.getElementById("stat-top");
   const statRsvp = document.getElementById("stat-rsvp");
+  const rsvpTotal = document.getElementById("rsvp-total");
   const statusEl = document.getElementById("status-message");
   const retryBtn = document.getElementById("retry-button");
   const controls = document.querySelectorAll(
@@ -60,6 +61,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function renderCategoryChart(counts) {
+    const labels = Object.keys(counts);
+    const data = Object.values(counts);
+
+    renderCategoryTable(labels, data);
+
     if (typeof Chart === "undefined") {
       setStatus(
         "Chart library could not be loaded. Showing summary table and stats instead.",
@@ -68,11 +74,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (!canvas) return;
-
-    const labels = Object.keys(counts);
-    const data = Object.values(counts);
-
-    renderCategoryTable(labels, data);
 
     if (categoryChart) {
       categoryChart.destroy();
@@ -137,6 +138,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     try {
       const events = await EventModel.load();
       const savedInterests = EventModel.loadInterests();
+      const hasSavedInterests =
+        Array.isArray(savedInterests) && savedInterests.length > 0;
+      const rsvpLabel = hasSavedInterests
+        ? "RSVPs for your interests"
+        : "All RSVPs";
+      const totalRsvps = EventModel.sumRsvps(events, savedInterests);
 
       setStatus("", false);
       setControlsEnabled(true);
@@ -145,7 +152,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       renderCategorySummaryText(counts);
       const upcomingWeek = EventModel.getNextSevenDays(events);
       const topCategory = EventModel.getTopCategory(counts);
-      const rsvpTotal = EventModel.sumRsvps(events, savedInterests);
 
       if (statWeek) {
         statWeek.textContent = String(upcomingWeek.length);
@@ -154,7 +160,10 @@ document.addEventListener("DOMContentLoaded", async () => {
         statTop.textContent = topCategory ?? "None";
       }
       if (statRsvp) {
-        statRsvp.textContent = String(rsvpTotal);
+        statRsvp.textContent = String(totalRsvps);
+      }
+      if (rsvpTotal) {
+        rsvpTotal.textContent = rsvpLabel;
       }
 
       renderCategoryChart(counts);

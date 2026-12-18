@@ -9,7 +9,7 @@
   </head>
 
   <body>
-    <a href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     <header class="site-header">
       <a href="index.html">Eventure</a>
@@ -72,8 +72,6 @@
               Tech
             </button>
           </div>
-
-          <button type="button" id="show-my-events">Show my events</button>
         </section>
 
         <aside aria-labelledby="filter-heading">
@@ -103,16 +101,15 @@
           </button>
         </aside>
 
-        <section aria-label="Event results">
-          <div id="status-message" role="status"></div>
-          <button type="button" id="retry-button" hidden>Retry</button>
-          <p id="result-count" aria-live="polite"></p>
-          <div id="event-list"></div>
+        <section class="results" aria-labelledby="events-heading">
+            <h2 id="events-heading" tabindex="-1">Events</h2>
+            <div id="status-message" role="status"></div>
+            <button type="button" id="retry-button" hidden>Retry</button>
+            <p id="result-count" aria-live="polite"></p>
+            <div id="event-list" class="cards"></div>
         </section>
-      </div>
 
-      <p id="status-message" role="status" aria-live="polite"></p>
-      <button type="button" id="retry-button" hidden>Retry</button>
+    </div>
     </main>
 
     <script src="js/model.js"></script>

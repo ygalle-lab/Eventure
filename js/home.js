@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   let allEvents = [];
 
   const chipsContainer = document.getElementById("interest-chips");
-  const showMyEventsBtn = document.getElementById("show-my-events");
   const searchInput = document.getElementById("search-input");
   const categorySelect = document.getElementById("category-select");
   const areaSelect = document.getElementById("area-select");
@@ -36,23 +35,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
-  function populateSelectOptions(selectEl, values) {
-    if (!selectEl) return;
-    const firstOption = selectEl.querySelector('option[value="all"]');
-    selectEl.textContent = "";
-    if (firstOption) {
-      selectEl.appendChild(firstOption);
-    }
-
-    for (const value of values) {
-      if (!value) continue;
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      selectEl.appendChild(option);
-    }
-  }
-
   function applyFilters() {
     if (!eventList) return;
 
@@ -63,7 +45,12 @@ document.addEventListener("DOMContentLoaded", async () => {
       text: searchInput ? searchInput.value : "",
     };
 
-    const filtered = EventModel.filterEvents(allEvents, criteria);
+    const filtered = EventModel.filterEvents(allEvents, criteria).map(
+      (event) => ({
+        ...event,
+        countdownLabel: EventModel.getCountdownLabel(event),
+      })
+    );
     EventView.renderEvents(filtered, eventList);
 
     if (resultCount) {
@@ -99,12 +86,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       syncChipPressedStates();
       EventModel.saveInterests(selectedInterests);
-      applyFilters();
-    });
-  }
-
-  if (showMyEventsBtn) {
-    showMyEventsBtn.addEventListener("click", () => {
       applyFilters();
     });
   }
@@ -160,8 +141,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
       ].sort();
 
-      populateSelectOptions(categorySelect, categories);
-      populateSelectOptions(areaSelect, areas);
+      EventView.populateSelectOptions(categorySelect, categories);
+      EventView.populateSelectOptions(areaSelect, areas);
 
       applyFilters();
     } catch (error) {

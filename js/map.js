@@ -32,6 +32,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  if (retryButton) {
+    retryButton.addEventListener("click", () => {
+      if (typeof L === "undefined") {
+        window.location.reload();
+        return;
+      }
+      loadMapEvents();
+    });
+  }
+  
   if (typeof L === "undefined") {
     showLoadError(
       "Map library could not be loaded. Check your connection and try again.",
@@ -81,27 +91,14 @@ document.addEventListener("DOMContentLoaded", async () => {
           <span>Location: ${escapeHtml(event.location)}</span>
         </div>
       `;
-
-      L.marker([event.lat, event.lng]).bindPopup(popupHtml).addTo(markerLayer);
-    }
-  }
-
-  function populateSelectOptions(selectEl, values) {
-    if (!selectEl) return;
-    const firstOption = selectEl.querySelector('option[value="all"]');
-    selectEl.textContent = "";
-    if (firstOption) {
-      selectEl.appendChild(firstOption);
-    }
-
-    for (const value of values) {
-      if (!value) continue;
-      const option = document.createElement("option");
-      option.value = value;
-      option.textContent = value;
-      selectEl.appendChild(option);
-    }
-  }
+      
+      const markerTitle = event.title ?? "Campus event";
+      const marker = L.marker([event.lat, event.lng], {
+        title: markerTitle,
+        alt: markerTitle,
+      })
+        .bindPopup(popupHtml)
+        .addTo(markerLayer);
 
   function updateMapView() {
     const criteria = {
@@ -139,8 +136,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
       ].sort();
 
-      populateSelectOptions(categorySelect, categories);
-      populateSelectOptions(areaSelect, areas);
+      EventView.populateSelectOptions(categorySelect, categories);
+      EventView.populateSelectOptions(areaSelect, areas);
 
       updateMapView();
     } catch (error) {
