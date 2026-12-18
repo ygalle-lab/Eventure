@@ -81,33 +81,26 @@ input,
 select {
   font-family: var(--font-body, inherit);
   font-size: 1rem;
-  border-radius: var(--radius-sm, 6px);
-  border: 1px solid var(--border-color, #888);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-card-border);
 }
 
 input,
 select {
   padding: 0.5rem 0.75rem;
-  background-color: var(--surface-color, #fff);
-  color: var(--text-color, #111);
+  background-color: var(--color-bg);
+  color: var(--color-text);
 }
 
 button {
   padding: 0.5rem 1rem;
-  background-color: var(--accent-color, #1f4e79);
-  color: var(--on-accent-color, #fff);
+  background-color: var(--color-accent);
+  color: #fff;
   cursor: pointer;
 }
 
 button:hover:not(:disabled) {
   filter: brightness(0.95);
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid var(--focus-ring-color, #005fcc);
-  outline-offset: 2px;
 }
 
 button:disabled,
@@ -282,7 +275,7 @@ main {
   padding: 2rem 1.25rem;
 }
 
-.results-section {
+.results {
   grid-column: 1 / -1;
 }
 
@@ -300,8 +293,8 @@ main {
 
 .empty-state {
   padding: 2rem 1.5rem;
-  border-radius: var(--radius-md, 8px);
-  border: 1px solid var(--border-color, #ccc);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-card-border);
   text-align: center;
 }
 
@@ -317,7 +310,7 @@ main {
   left: 1rem;
   top: 1rem;
   padding: 0.6rem 1rem;
-  background-color: var(--accent-color, #111);
-  color: var(--on-accent-color, #fff);
+  background-color: var(--color-accent);
+  color: #fff;
   text-decoration: none;
 }
