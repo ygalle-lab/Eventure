@@ -26,19 +26,31 @@ const EventModel = {
       return null;
     }
 
-    if (typeof event.daysFromNow === "number" && Number.isFinite(event.daysFromNow)) {
+    if (
+      typeof event.daysFromNow === "number" &&
+      Number.isFinite(event.daysFromNow)
+    ) {
       return event.daysFromNow;
     }
 
-    if (event.dateObj instanceof Date && !Number.isNaN(event.dateObj.getTime())) {
+    if (
+      event.dateObj instanceof Date &&
+      !Number.isNaN(event.dateObj.getTime())
+    ) {
       const now = new Date();
-      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const todayMidnight = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+      );
       const eventMidnight = new Date(
         event.dateObj.getFullYear(),
         event.dateObj.getMonth(),
-        event.dateObj.getDate()
+        event.dateObj.getDate(),
       );
-      return Math.round((eventMidnight - todayMidnight) / (1000 * 60 * 60 * 24));
+      return Math.round(
+        (eventMidnight - todayMidnight) / (1000 * 60 * 60 * 24),
+      );
     }
 
     const parsed = Number(event.daysFromNow);
@@ -69,7 +81,12 @@ const EventModel = {
 
     return events.filter((event) => {
       const days = this.getDaysUntil(event);
-      return typeof days === "number" && Number.isFinite(days) && days >= 0 && days <= 6;
+      return (
+        typeof days === "number" &&
+        Number.isFinite(days) &&
+        days >= 0 &&
+        days <= 6
+      );
     });
   },
 

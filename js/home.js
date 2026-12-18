@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       (event) => ({
         ...event,
         countdownLabel: EventModel.getCountdownLabel(event),
-      })
+      }),
     );
     EventView.renderEvents(filtered, eventList);
 

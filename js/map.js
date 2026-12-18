@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       loadMapEvents();
     });
   }
-  
+
   if (typeof L === "undefined") {
     showLoadError(
       "Map library could not be loaded. Check your connection and try again.",
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <span>Location: ${escapeHtml(event.location)}</span>
         </div>
       `;
-      
+
       const markerTitle = event.title ?? "Campus event";
       const marker = L.marker([event.lat, event.lng], {
         title: markerTitle,
@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         .bindPopup(popupHtml)
         .addTo(markerLayer);
     }
-}
+  }
 
   function updateMapView() {
     const criteria = {
