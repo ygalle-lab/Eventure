@@ -77,6 +77,10 @@ h3 {
   padding: 0;
 }
 
+.site-header nav a {
+  font-size: 1.5rem;
+}
+
 a:focus-visible,
 button:focus-visible,
 select:focus-visible,
