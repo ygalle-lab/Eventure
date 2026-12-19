@@ -23,6 +23,7 @@ const EventModel = {
     });
   },
 
+  // Normalizes an event's relative day offset to a finite number or null when missing.
   getDaysUntil(event) {
     if (!event) {
       return null;
@@ -33,26 +34,6 @@ const EventModel = {
       Number.isFinite(event.daysFromNow)
     ) {
       return event.daysFromNow;
-    }
-
-    if (
-      event.dateObj instanceof Date &&
-      !Number.isNaN(event.dateObj.getTime())
-    ) {
-      const now = new Date();
-      const todayMidnight = new Date(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate(),
-      );
-      const eventMidnight = new Date(
-        event.dateObj.getFullYear(),
-        event.dateObj.getMonth(),
-        event.dateObj.getDate(),
-      );
-      return Math.round(
-        (eventMidnight - todayMidnight) / (1000 * 60 * 60 * 24),
-      );
     }
 
     const parsed = Number(event.daysFromNow);
@@ -73,7 +54,7 @@ const EventModel = {
     if (days > 1) {
       return `In ${days} days`;
     }
-    return `${Math.abs(days)} days ago`;
+    return "";
   },
 
   getNextSevenDays(events) {
@@ -114,6 +95,7 @@ const EventModel = {
     }
   },
 
+  // Returns events matching all selected interests, category, area, and search-text criteria.
   filterEvents(events, criteria = {}) {
     if (!Array.isArray(events)) {
       return [];

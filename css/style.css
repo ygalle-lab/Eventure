@@ -145,6 +145,28 @@ select:disabled {
   align-items: start;
 }
 
+.filter-field {
+  margin-bottom: var(--space-2);
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+}
+
+.map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.map-filters .filter-field {
+  flex: 1 1 200px;
+  max-width: 280px;
+  margin-bottom: 0;
+}
+
 @media (max-width: 800px) {
   .home-layout {
     grid-template-columns: 1fr;
@@ -326,4 +348,10 @@ main {
   background-color: var(--color-accent);
   color: #fff;
   text-decoration: none;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
 }

@@ -104,6 +104,25 @@
           <button type="button" id="clear-filters" disabled>
             Clear filters
           </button>
+          
+          <div class="filter-field">
+            <label for="search-input">Search events by name</label>
+            <input type="search" id="search-input" name="search" disabled />
+          </div>
+
+          <div class="filter-field">
+            <label for="category-select">Category</label>
+            <select id="category-select" name="category" disabled>
+                <option value="all">All categories</option>
+            </select>
+          </div>
+            
+          <div class="filter-field">
+            <label for="area-select">Area</label>
+            <select id="area-select" name="area" disabled>
+                <option value="all">All areas</option>
+            </select>
+          </div>
         </aside>
 
         <section class="results" aria-labelledby="events-heading">

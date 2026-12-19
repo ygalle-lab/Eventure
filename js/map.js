@@ -76,6 +76,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       .replaceAll('"', "&quot;");
   }
 
+  // Clears previous map pins and plots accessible markers with popups for the filtered events.
   function drawMarkers(events) {
     markerLayer.clearLayers();
 
@@ -95,7 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       `;
 
       const markerTitle = event.title ?? "Campus event";
-      const marker = L.marker([event.lat, event.lng], {
+      L.marker([event.lat, event.lng], {
         title: markerTitle,
         alt: markerTitle,
       })

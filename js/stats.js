@@ -9,15 +9,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   const rsvpTotal = document.getElementById("rsvp-total");
   const statusEl = document.getElementById("status-message");
   const retryBtn = document.getElementById("retry-button");
-  const controls = document.querySelectorAll(
-    "#main input, #main select, #main button:not(#retry-button)",
-  );
-
-  function setControlsEnabled(enabled) {
-    controls.forEach((control) => {
-      control.disabled = !enabled;
-    });
-  }
 
   let categoryChart = null;
 
@@ -134,7 +125,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   async function loadAndRenderStats() {
-    setControlsEnabled(false);
     setStatus("Loading events...", false);
 
     try {
@@ -148,7 +138,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       const totalRsvps = EventModel.sumRsvps(events, savedInterests);
 
       setStatus("", false);
-      setControlsEnabled(true);
 
       const counts = EventModel.countByCategory(events);
       renderCategorySummaryText(counts);

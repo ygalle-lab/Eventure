@@ -23,10 +23,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   }
 
-  if (resultCount) {
-    resultCount.setAttribute("aria-live", "polite");
-  }
-
   function syncChipPressedStates() {
     if (!chipsContainer) return;
     const buttons = chipsContainer.querySelectorAll("button[data-category]");
@@ -37,6 +33,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  // Collects current filter controls, attaches countdown labels, and refreshes the card grid and count.
   function applyFilters() {
     if (!eventList) return;
 
@@ -59,11 +56,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       resultCount.textContent = `Showing ${filtered.length} of ${allEvents.length} events`;
     }
   }
-
-  const restored = EventModel.loadInterests();
-  selectedInterests.length = 0;
-  selectedInterests.push(...new Set(restored));
-  syncChipPressedStates();
 
   if (chipsContainer) {
     chipsContainer.addEventListener("click", (event) => {
@@ -145,6 +137,47 @@ document.addEventListener("DOMContentLoaded", async () => {
 
       EventView.populateSelectOptions(categorySelect, categories);
       EventView.populateSelectOptions(areaSelect, areas);
+
+      try {
+      allEvents = await EventModel.load();
+
+      if (statusMessage) statusMessage.textContent = "";
+      setControlsEnabled(true);
+
+      const categories = [
+        ...new Set(allEvents.map((ev) => ev.category).filter(Boolean)),
+      ].sort();
+      const areas = [
+        ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
+      ].sort();
+
+      EventView.populateSelectOptions(categorySelect, categories);
+      EventView.populateSelectOptions(areaSelect, areas);
+
+      const allowedCategories = new Set([
+        ...Array.from(
+          chipsContainer?.querySelectorAll("button[data-category]") ?? [],
+        )
+          .map((btn) => btn.dataset.category)
+          .filter(Boolean),
+        ...categories,
+      ]);
+
+      const restored = EventModel.loadInterests();
+      const validInterests = [...new Set(restored)].filter((category) =>
+        allowedCategories.has(category),
+      );
+
+      selectedInterests.length = 0;
+      selectedInterests.push(...validInterests);
+
+      if (validInterests.length !== restored.length) {
+        EventModel.saveInterests(selectedInterests);
+      }
+
+      syncChipPressedStates();
+      applyFilters();
+    }
 
       applyFilters();
     } catch (error) {

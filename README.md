@@ -1,4 +1,6 @@
-# Purpose:
+# Eventure 
+
+## Purpose:
 Eventure is an app for UMD students to explore campus events and find events tailored to their interests. 
 
 ## How to use Eventure:
@@ -15,3 +17,4 @@ Since the app fetches `data/events.json`, serve it over HTTP rather than opening
 
 ```bash
 python3 -m http.server 8000
+```
