@@ -11,8 +11,8 @@
   --color-bg: #ffffff;
   --color-focus: #1d4ed8;
   --radius: 12px;
-  --font-body: "Raleway", Arial, serif;
-  --font-heading: "Bitter", Georgia, sans-serif;
+  --font-body: "Raleway", Arial, sans-serif;
+  --font-heading: "Bitter", Georgia, serif;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -59,6 +59,12 @@ h3 {
 .site-header a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.site-header > a {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
 .site-header nav ul {
