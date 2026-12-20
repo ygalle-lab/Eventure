@@ -1,15 +1,23 @@
 <!-- This file provides the campus map page shell, filter controls, and Leaflet/OpenStreetMap container. -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Map | Eventure</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400..700&family=Raleway:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bitter:wght@400..700&family=Raleway:ital,wght@0,400..700;1,400..700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="icon" href="data:," />
   </head>
@@ -32,29 +40,13 @@
       <h1>Event Map</h1>
       <div class="map-filters">
         <div class="filter-field">
-            <label for="map-category-select">Category</label>
-            <select id="map-category-select" disabled name="category">
-                <option value="all">All categories</option>
-            </select>
-        </div>
-
-        <div class="filter-field">
-            <label for="map-area-select">Area</label>
-            <select id="map-area-select" disabled name="area">
-                <option value="all">All areas</option>
-            </select>
-        </div>
-    </div>
-
-      <div>
-        <div>
           <label for="map-category-select">Category</label>
           <select id="map-category-select" disabled name="category">
             <option value="all">All categories</option>
           </select>
         </div>
 
-        <div>
+        <div class="filter-field">
           <label for="map-area-select">Area</label>
           <select id="map-area-select" disabled name="area">
             <option value="all">All areas</option>
@@ -70,7 +62,7 @@
 
       <p id="status-message" role="status" aria-live="polite"></p>
       <button type="button" id="retry-button" hidden>Retry</button>
-      
+
       <div id="map" role="region" aria-label="Map of campus events"></div>
     </main>
 
