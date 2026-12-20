@@ -138,22 +138,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       EventView.populateSelectOptions(categorySelect, categories);
       EventView.populateSelectOptions(areaSelect, areas);
 
-      try {
-      allEvents = await EventModel.load();
-
-      if (statusMessage) statusMessage.textContent = "";
-      setControlsEnabled(true);
-
-      const categories = [
-        ...new Set(allEvents.map((ev) => ev.category).filter(Boolean)),
-      ].sort();
-      const areas = [
-        ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
-      ].sort();
-
-      EventView.populateSelectOptions(categorySelect, categories);
-      EventView.populateSelectOptions(areaSelect, areas);
-
       const allowedCategories = new Set([
         ...Array.from(
           chipsContainer?.querySelectorAll("button[data-category]") ?? [],
@@ -176,9 +160,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       syncChipPressedStates();
-      applyFilters();
-    }
-
       applyFilters();
     } catch (error) {
       console.error("Failed to load events:", error);
