@@ -79,6 +79,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   // Clears previous map pins and plots accessible markers with popups for the filtered events.
   function drawMarkers(events) {
     markerLayer.clearLayers();
+    const points = [];
 
     for (const event of events) {
       if (typeof event.lat !== "number" || typeof event.lng !== "number") {
@@ -102,6 +103,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       })
         .bindPopup(popupHtml)
         .addTo(markerLayer);
+
+        points.push([event.lat, event.lng]);
+    }
+
+    if (points.length > 0) {
+      map.fitBounds(L.latLngBounds(points), {
+        padding: [30, 30],
+        maxZoom: 16,
+      });
     }
   }
 
@@ -134,12 +144,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       clearLoadError();
       setControlsEnabled(true);
 
-      const categories = [
-        ...new Set(allEvents.map((ev) => ev.category).filter(Boolean)),
-      ].sort();
-      const areas = [
-        ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
-      ].sort();
+      const categories = EventModel.getUniqueValues(allEvents, "category");
+      const areas = EventModel.getUniqueValues(allEvents, "neighborhood");
 
       EventView.populateSelectOptions(categorySelect, categories);
       EventView.populateSelectOptions(areaSelect, areas);
