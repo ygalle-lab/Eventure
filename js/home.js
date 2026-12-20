@@ -117,6 +117,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (!eventList) return;
 
+  // Loads event data, populates filter options, validates saved interests, and handles fetch errors with retry state.
   async function loadPageData() {
     setControlsEnabled(false);
     if (retryButton) retryButton.hidden = true;
@@ -128,12 +129,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (statusMessage) statusMessage.textContent = "";
       setControlsEnabled(true);
 
-      const categories = [
-        ...new Set(allEvents.map((ev) => ev.category).filter(Boolean)),
-      ].sort();
-      const areas = [
-        ...new Set(allEvents.map((ev) => ev.neighborhood).filter(Boolean)),
-      ].sort();
+      const categories = EventModel.getUniqueValues(allEvents, "category");
+      const areas = EventModel.getUniqueValues(allEvents, "neighborhood");
 
       EventView.populateSelectOptions(categorySelect, categories);
       EventView.populateSelectOptions(areaSelect, areas);

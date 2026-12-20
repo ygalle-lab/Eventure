@@ -40,6 +40,7 @@ const EventModel = {
     return Number.isFinite(parsed) ? parsed : null;
   },
 
+  // Formats an event's relative day offset into a display label such as "Today" or "In X days".
   getCountdownLabel(event) {
     const days = this.getDaysUntil(event);
     if (days === null) {
@@ -125,6 +126,7 @@ const EventModel = {
     });
   },
 
+  // Collects event counts into a map keyed by category name.
   countByCategory(events) {
     const counts = {};
     if (!Array.isArray(events)) {
@@ -140,6 +142,16 @@ const EventModel = {
     return counts;
   },
 
+  getUniqueValues(events, key) {
+    if (!Array.isArray(events) || !key) {
+      return [];
+    }
+
+    return [
+      ...new Set(events.map((event) => event?.[key]).filter(Boolean)),
+    ].sort();
+  },
+
   getTopCategory(counts) {
     if (!counts || typeof counts !== "object") {
       return null;
@@ -153,6 +165,16 @@ const EventModel = {
     return keys.reduce((topKey, currentKey) => {
       return counts[currentKey] > counts[topKey] ? currentKey : topKey;
     }, keys[0]);
+  },
+
+  getUniqueValues(events, key) {
+    if (!Array.isArray(events) || !key) {
+      return [];
+    }
+
+    return [
+      ...new Set(events.map((event) => event?.[key]).filter(Boolean)),
+    ].sort();
   },
 
   sumRsvps(events, interests = []) {

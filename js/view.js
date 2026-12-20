@@ -51,6 +51,7 @@ const EventView = {
     );
   },
 
+  // Builds event cards, empty states, and badges in the target container and triggers card animations.
   renderEvents(events, container) {
     if (!container) return;
     container.textContent = "";
