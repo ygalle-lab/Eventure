@@ -142,16 +142,6 @@ const EventModel = {
     return counts;
   },
 
-  getUniqueValues(events, key) {
-    if (!Array.isArray(events) || !key) {
-      return [];
-    }
-
-    return [
-      ...new Set(events.map((event) => event?.[key]).filter(Boolean)),
-    ].sort();
-  },
-
   getTopCategory(counts) {
     if (!counts || typeof counts !== "object") {
       return null;
