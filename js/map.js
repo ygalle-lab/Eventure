@@ -104,7 +104,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         .bindPopup(popupHtml)
         .addTo(markerLayer);
 
-        points.push([event.lat, event.lng]);
+      points.push([event.lat, event.lng]);
     }
 
     if (points.length > 0) {
