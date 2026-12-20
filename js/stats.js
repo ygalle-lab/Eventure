@@ -81,6 +81,8 @@ document.addEventListener("DOMContentLoaded", async () => {
           {
             label: "Events",
             data,
+            backgroundColor: "#734b2c",
+            borderColor: "#000000",
             borderWidth: 1,
           },
         ],
